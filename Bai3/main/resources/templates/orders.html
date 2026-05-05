@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form th:action="@{/orders}" method="get">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+        <option value="">all</option>
+        <option value="pending">pending</option>
+        <option value="completed">completed</option>
+        <option value="cancelled">cancelled</option>
+        <option value="processing">processing</option>
+    </select>
+    <button type="submit">Lọc</button>
+</form>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="order : ${orders}">
+        <td th:text="${order.id}"></td>
+        <td th:text="${order.totalAmount}"></td>
+        <td th:text="${order.status}"></td>
+    </tr>
+    </tbody>
+</table>
+<div>
+    <a th:each="p : ${#numbers.sequence(1, totalPages)}"
+       th:text="${p}"
+       th:href="@{/orders(page=${p}, status=${status})}"
+       th:classappend="${p == currentPage} ? 'active'">
+    </a>
+</div>
+</body>
+</html>
